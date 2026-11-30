@@ -1,0 +1,22 @@
+<style>
+  html {
+    color-scheme: dark;
+  }
+
+  html,
+  body > .sb-preparing-story,
+  body > .sb-preparing-docs {
+    background-color: var(--storybook-content-background, #222325);
+  }
+
+  .sb-preparing-docs .sb-previewBlock,
+  .sb-preparing-docs .sb-argstableBlock-body td {
+    background-color: var(--storybook-panel-background, #292b2e);
+  }
+
+  :is(.sb-preparing-story, .sb-preparing-docs) .sb-loader {
+    border-color: var(--storybook-border, #3f3f46);
+    border-top-color: var(--storybook-text, #c9cccf);
+    mix-blend-mode: normal;
+  }
+</style>
