@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-export const addons = ['@storybook/addon-docs', '@storybook/addon-themes']
+export const addons = ['@storybook/addon-docs', '@storybook/addon-themes'].map(name =>
+  dirname(fileURLToPath(import.meta.resolve(`${name}/package.json`)))
+)
 
 export const features = (existing) => ({ ...existing, backgrounds: false })
 
