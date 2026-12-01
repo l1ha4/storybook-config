@@ -1,6 +1,7 @@
 {
   "name": "@l1ha4/storybook-config",
   "version": "0.1.0",
+  "packageManager": "pnpm@12.4.1",
   "description": "Shared Storybook themes and configuration for React + Vite",
   "type": "module",
   "engines": {
@@ -17,10 +18,15 @@
       "default": "./dist/preview.js"
     }
   },
-  "files": ["dist", "preset.js", "styles"],
+  "files": [
+    "dist",
+    "preset.js",
+    "styles"
+  ],
   "scripts": {
     "build": "tsc",
-    "prepack": "pnpm run build"
+    "prepack": "pnpm run build",
+    "prepare": "node .husky/install.mjs"
   },
   "publishConfig": {
     "access": "public"
@@ -38,11 +44,14 @@
     "vite": "^8.0.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@storybook/addon-docs": "10.6.8",
     "@storybook/addon-themes": "10.6.8",
     "@storybook/react-vite": "10.6.8",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "husky": "9.1.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "storybook": "10.6.8",
