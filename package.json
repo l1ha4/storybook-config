@@ -2,12 +2,17 @@
   "name": "@l1ha4/storybook-config",
   "version": "0.1.0",
   "packageManager": "pnpm@12.4.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/l1ha4/storybook-config.git"
+  },
   "description": "Shared Storybook themes and configuration for React + Vite",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
   },
   "exports": {
+    "./auto/preset": "./auto-preset.js",
     "./preset": "./preset.js",
     "./manager": {
       "types": "./dist/manager.d.ts",
@@ -18,7 +23,12 @@
       "default": "./dist/preview.js"
     }
   },
+  "bin": {
+    "storybook-config": "./bin/storybook-config.js"
+  },
   "files": [
+    "auto-preset.js",
+    "bin",
     "dist",
     "preset.js",
     "styles"
@@ -32,11 +42,11 @@
     "access": "public"
   },
   "dependencies": {
+    "@storybook/addon-themes": "10.6.8",
     "@storybook/icons": "2.2.0"
   },
   "peerDependencies": {
     "@storybook/addon-docs": "10.6.8",
-    "@storybook/addon-themes": "10.6.8",
     "@storybook/react-vite": "10.6.8",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -47,7 +57,6 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@storybook/addon-docs": "10.6.8",
-    "@storybook/addon-themes": "10.6.8",
     "@storybook/react-vite": "10.6.8",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
