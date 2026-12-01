@@ -44,6 +44,23 @@ addons: ['@l1ha4/storybook-config/auto/preset']
 import './preview.css'
 ```
 
+### Проверка TypeScript
+
+Если проект проверяет типы, добавьте `vite/client` в `compilerOptions.types` и явно включите файлы конфигурации Storybook в `include`:
+
+```json
+{
+  "compilerOptions": {
+    "types": ["vite/client"]
+  },
+  "include": ["src", ".storybook/*.ts", ".storybook/*.tsx"]
+}
+```
+
+`vite/client` добавляет объявления типов для CSS-импортов в превью. Шаблоны в `include` включают файлы `.storybook` с расширениями `.ts` и `.tsx` в проверку типов.
+
+Сохраните существующие записи в `types` и `include` и добавьте только недостающие. Если `types` уже задан в конфиге, подключённом через `extends`, сохраните и унаследованные записи. Если `tsconfig.json` содержит ссылки через `references`, внесите настройки в конфиг, который будет проверять файлы Storybook.
+
 ### Переход с ручного подключения
 
 Если проект использует `@l1ha4/storybook-config/preset` и ручные импорты, внесите изменения вместе:
